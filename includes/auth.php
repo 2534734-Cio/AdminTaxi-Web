@@ -4,10 +4,12 @@ require_once __DIR__ . '/db.php';
 date_default_timezone_set(config()['zona_horaria']);
 
 if (session_status() === PHP_SESSION_NONE) {
+    // En Railway el HTTPS lo maneja un proxy, que avisa con X-Forwarded-Proto.
+    $esHttps = !empty($_SERVER['HTTPS']) || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure'   => !empty($_SERVER['HTTPS']),
+        'secure'   => $esHttps,
     ]);
     session_start();
 }

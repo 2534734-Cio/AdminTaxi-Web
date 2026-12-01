@@ -1,16 +1,58 @@
 <?php
 // Funciones de apoyo usadas en todo el sistema.
 
-// Lee config/config.php una sola vez.
+// Lee un valor de las variables de entorno (se usan en Railway); si no existe, usa el valor por defecto.
+function entorno(string $nombre, $defecto = '') {
+    $v = getenv($nombre);
+    return ($v === false || $v === '') ? $defecto : $v;
+}
+
+// Arma la configuracion a partir de variables de entorno (cuando no hay config/config.php).
+function config_desde_entorno(): array {
+    return [
+        'db' => [
+            'servidor' => entorno('DB_SERVIDOR'),
+            'base'     => entorno('DB_BASE', 'AdminTaxiDB'),
+            'usuario'  => entorno('DB_USUARIO'),
+            'clave'    => entorno('DB_CLAVE'),
+        ],
+        'seguridad' => [
+            'max_intentos'        => (int)entorno('MAX_INTENTOS', 3),
+            'minutos_bloqueo'     => (int)entorno('MINUTOS_BLOQUEO', 15),
+            'minutos_inactividad' => (int)entorno('MINUTOS_INACTIVIDAD', 15),
+        ],
+        'zona_horaria' => entorno('ZONA_HORARIA', 'America/Mexico_City'),
+        'cuota_radio'  => (float)entorno('CUOTA_RADIO', 100),
+        'url_base'     => entorno('URL_BASE', 'http://localhost/admintaxi'),
+        'google' => [
+            'client_id'     => entorno('GOOGLE_CLIENT_ID'),
+            'client_secret' => entorno('GOOGLE_CLIENT_SECRET'),
+            'redirect_uri'  => entorno('GOOGLE_REDIRECT_URI'),
+        ],
+        'correo' => [
+            'host'      => entorno('CORREO_HOST', 'smtp.gmail.com'),
+            'puerto'    => (int)entorno('CORREO_PUERTO', 587),
+            'usuario'   => entorno('CORREO_USUARIO'),
+            'clave'     => entorno('CORREO_CLAVE'),
+            'remitente' => entorno('CORREO_REMITENTE', 'Admin Taxi - Radio Taxi Base 50'),
+        ],
+    ];
+}
+
+// Lee la configuracion una sola vez: primero config/config.php (en tu laptop);
+// si no existe, usa las variables de entorno (en Railway).
 function config(): array {
     static $cfg = null;
     if ($cfg === null) {
         $ruta = __DIR__ . '/../config/config.php';
-        if (!file_exists($ruta)) {
+        if (file_exists($ruta)) {
+            $cfg = require $ruta;
+        } elseif (entorno('DB_SERVIDOR') !== '') {
+            $cfg = config_desde_entorno();
+        } else {
             http_response_code(500);
-            exit('Falta el archivo config/config.php. Copia config.example.php como config.php y llena tus datos.');
+            exit('Falta la configuración: crea config/config.php o define las variables de entorno (DB_SERVIDOR, DB_USUARIO, DB_CLAVE...).');
         }
-        $cfg = require $ruta;
     }
     return $cfg;
 }

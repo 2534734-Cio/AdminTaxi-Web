@@ -1,0 +1,5 @@
+.git
+vendor
+config/config.php
+database
+prueba.php
