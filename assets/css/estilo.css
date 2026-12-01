@@ -1,0 +1,113 @@
+/* Admin Taxi - estilo oscuro con acento amarillo (segun el prototipo) */
+[data-bs-theme="dark"] {
+    --at-fondo: #0b0b0f;
+    --at-panel: #141418;
+    --at-menu: #101014;
+    --at-borde: #24242b;
+    --at-amarillo: #f5b400;
+    --at-suave: #8b8b96;
+    --bs-body-bg: var(--at-fondo);
+    --bs-body-color: #e8e8ec;
+}
+
+body { background: var(--at-fondo); font-size: 0.92rem; }
+
+/* Logo "50" */
+.logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--at-amarillo); color: #111; font-weight: 800;
+}
+.marca { display: flex; align-items: center; gap: 0.6rem; }
+
+/* Estructura */
+.diseno { display: flex; min-height: 100vh; }
+.menu-lateral { background: var(--at-menu); padding: 1.25rem 1rem; }
+aside.menu-lateral { width: 230px; flex-shrink: 0; border-right: 1px solid var(--at-borde); }
+.contenido { flex: 1; min-width: 0; padding: 1.75rem; }
+.barra-movil {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.6rem 1rem; background: var(--at-menu); border-bottom: 1px solid var(--at-borde);
+}
+@media (max-width: 767.98px) { .contenido { padding: 1rem; } }
+
+/* Menu */
+.enlace-menu { color: var(--at-suave); border-radius: 8px; padding: 0.5rem 0.75rem; }
+.enlace-menu:hover { color: #fff; background: #1a1a20; }
+.enlace-menu.activo { color: var(--at-amarillo); background: rgba(245, 180, 0, 0.12); }
+.pie-menu { font-size: 0.72rem; color: var(--at-suave); padding-top: 1rem; }
+
+/* Titulos */
+.titulo-pagina { font-weight: 800; font-size: 1.7rem; margin-bottom: 0.15rem; }
+.subtitulo { color: var(--at-suave); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.chip {
+    display: inline-block; font-size: 0.65rem; color: var(--at-suave);
+    border: 1px solid var(--at-borde); border-radius: 6px; padding: 0.05rem 0.4rem; margin-right: 0.25rem;
+}
+
+/* Tarjetas */
+.tarjeta { background: var(--at-panel); border: 1px solid var(--at-borde); border-radius: 12px; padding: 1rem 1.1rem; }
+.stat-num { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.stat-txt { font-size: 0.68rem; letter-spacing: 0.06em; color: var(--at-suave); text-transform: uppercase; margin-top: 0.3rem; }
+.verde { color: #2ecc71; } .azul { color: #3b9cff; } .rojo { color: #ff4d4d; } .gris { color: var(--at-suave); } .amarillo { color: var(--at-amarillo); }
+
+/* Tablas */
+.tabla-at { --bs-table-bg: transparent; --bs-table-border-color: var(--at-borde); margin-bottom: 0; }
+.tabla-at th { font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--at-suave); font-weight: 600; }
+.tabla-at td { vertical-align: middle; }
+.unidad { color: var(--at-amarillo); font-weight: 700; }
+
+/* Etiquetas de estado */
+.estado { display: inline-block; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+          padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid; }
+.estado.disponible { color: #2ecc71; border-color: #1f7a45; background: rgba(46, 204, 113, 0.08); }
+.estado.servicio   { color: #3b9cff; border-color: #1f5b99; background: rgba(59, 156, 255, 0.08); }
+.estado.averiado   { color: #ff4d4d; border-color: #8f2a2a; background: rgba(255, 77, 77, 0.08); }
+.estado.ausente    { color: var(--at-suave); border-color: #3a3a44; }
+
+/* Boton amarillo */
+.btn-amarillo { background: var(--at-amarillo); color: #111; font-weight: 700; border: 0; }
+.btn-amarillo:hover { background: #ffc61a; color: #111; }
+
+/* Login */
+.login-pagina { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.login-tarjeta { width: 100%; max-width: 360px; background: var(--at-panel); border: 1px solid var(--at-borde); border-radius: 14px; padding: 1.75rem; }
+.login-tarjeta .logo { width: 40px; height: 40px; font-size: 1.1rem; border-radius: 10px; }
+.login-tarjeta label { font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--at-suave); }
+.login-tarjeta .form-control { background: #0d0d11; border-color: var(--at-borde); }
+.login-tarjeta .form-control:focus { border-color: var(--at-amarillo); box-shadow: 0 0 0 0.15rem rgba(245, 180, 0, 0.2); }
+
+/* Estados de servicio (Historial) */
+.estado.pendiente  { color: var(--at-amarillo); border-color: #7a5c00; background: rgba(245, 180, 0, 0.08); }
+.estado.reasignado { color: var(--at-amarillo); border-color: #7a5c00; background: rgba(245, 180, 0, 0.08); }
+
+/* Filtros */
+.filtros label { font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--at-suave); }
+.filtros .form-control, .filtros .form-select { background-color: #0d0d11; border-color: var(--at-borde); }
+.filtros .form-control:focus, .filtros .form-select:focus { border-color: var(--at-amarillo); box-shadow: 0 0 0 0.15rem rgba(245, 180, 0, 0.2); }
+
+/* Incidencias */
+.incidencia { background: #0d0d11; border-left: 3px solid var(--at-borde); border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; }
+.incidencia.averia   { border-left-color: #ff4d4d; }
+.incidencia.ausencia { border-left-color: var(--at-suave); }
+.incidencia.otro     { border-left-color: var(--at-amarillo); }
+.incidencia .hora { color: var(--at-suave); font-size: 0.72rem; margin-left: 0.35rem; }
+
+/* Botones chicos de tabla */
+.btn-tabla { background: #1b1b21; border: 1px solid var(--at-borde); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.btn-tabla:hover { background: #24242b; color: #fff; }
+
+/* Boton de Google y separador del login */
+.btn-google { background: #fff; color: #3c4043; font-weight: 600; border: 1px solid #dadce0;
+              display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.btn-google:hover { background: #f1f3f4; color: #202124; }
+.separador { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0; color: var(--at-suave); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.separador::before, .separador::after { content: ""; flex: 1; border-top: 1px solid var(--at-borde); }
+
+/* Avatar del usuario en el menu */
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.avatar-letra { display: inline-flex; align-items: center; justify-content: center; background: var(--at-amarillo); color: #111; font-weight: 800; }
+
+/* Enlaces discretos */
+.enlace-suave { color: var(--at-suave); text-decoration: none; }
+.enlace-suave:hover { color: var(--at-amarillo); text-decoration: underline; }
