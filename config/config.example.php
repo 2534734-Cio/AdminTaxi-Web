@@ -22,6 +22,7 @@ return [
         'usuario'   => 'TU_CORREO@gmail.com',
         'clave'     => 'PEGA_AQUI_LA_CONTRASENA_DE_APLICACION',
         'remitente' => 'Admin Taxi - Radio Taxi Base 50',
+        // 'brevo_api_key' => '',   // opcional: si lo llenas, se envia por la API de Brevo en lugar de SMTP
     ],
     'google' => [
         'client_id'     => 'PEGA_AQUI_EL_CLIENT_ID',

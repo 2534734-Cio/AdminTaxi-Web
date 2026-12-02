@@ -35,6 +35,7 @@ function config_desde_entorno(): array {
             'usuario'   => entorno('CORREO_USUARIO'),
             'clave'     => entorno('CORREO_CLAVE'),
             'remitente' => entorno('CORREO_REMITENTE', 'Admin Taxi - Radio Taxi Base 50'),
+            'brevo_api_key' => entorno('BREVO_API_KEY'),   // si existe, el correo se envia por la API de Brevo
         ],
     ];
 }
